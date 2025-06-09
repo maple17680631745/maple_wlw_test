@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <style>
+    body {
+      background: #f4f4f4;
+      font-family: monospace;
+      padding: 20px;
+    }
+    pre {
+      background: #939393;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 20px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align: center;">试题T-1-33	利用定时器实现1个LED灯闪烁，周期1秒</h2>
+  <pre>
+#include &lt;iocc2530.h&gt;
+#define LED1 P1_0
+
+void main()
+{
+  int count;
+  P1DIR |=0X01;
+  LED1=0;
+  T1CTL=0X0D;
+  
+  while(1)
+  {
+    if(IRCON>0)
+    {
+      IRCON=0;
+      if(++count==2)
+      {
+        count=0;
+        LED1=!LED1;
+      }
+    }
+  }
+}
+  </pre>
+</body>
+</html>

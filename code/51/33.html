@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <style>
+    body {
+      background: #f4f4f4;
+      font-family: monospace;
+      padding: 20px;
+    }
+    pre {
+      background: #939393;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 20px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align: center;">试题T-2-33 51单片机实现按键控制LED灯左移</h2>
+  <pre>
+#include &lt;regx51.h&gt;
+sbit Key=P3^0;
+
+void delay(int ms)
+{
+	int i,j;
+	for(i=ms;i>0;i--)
+		for(j=110;j>0;j--);
+}
+
+void main()
+{
+	int i;
+		if(Key==0)
+		{
+			delay(10);
+			if(Key==0)
+				for(i=0;i<8;i++)
+				{
+					P2=~(0x80>>i);
+					delay(500);
+			  }
+		}else{
+					P2=0XFF;
+		}
+}
+
+
+  </pre>
+</body>
+</html>

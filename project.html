@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>项目分享</title>
+  <style>
+    body {
+      font-family: 'Rubik', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #fce4ec);
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      color: #333;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 2px #aaa;
+    }
+
+    .level {
+      background: #ffffffdd;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .level:hover {
+      transform: scale(1.01);
+    }
+
+    .level-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 16px 24px;
+      font-size: 20px;
+      background: linear-gradient(to right, #64b5f6, #81c784);
+      color: white;
+    }
+
+    .arrow {
+      transition: transform 0.3s;
+    }
+
+    .links {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out, padding 0.4s;
+      background: #f9f9f9;
+      padding: 0 24px;
+    }
+
+    .links a {
+      display: block;
+      margin: 12px 0;
+      text-decoration: none;
+      color: #1976d2;
+      font-weight: bold;
+    }
+
+    .links a:hover {
+      color: #0d47a1;
+    }
+
+    .level.open .links {
+      max-height: 300px;
+      padding: 12px 24px;
+    }
+
+    .level.open .arrow {
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>物联网项目分享</h1>
+    <p style="font-family: 'KaiTi', sans-serif; color: black; font-size: 18px; text-align: center;">已公布项目均展示给物联网教研室教师，请勿抄袭，尊重作者知识产权，分享项目初衷为激发灵感；</p>
+    
+    <div class="level">
+      <div class="level-title" onclick="toggleLevel(this)">
+        <span>技能抽查</span>
+        <span class="arrow">▶</span>
+    </div>
+        <div class="links">
+        <a href="https://wweu.lanzoue.com/iRpfe2yfaevc" target="_blank">三个模块源码</a>
+        </div>
+    </div>
+
+
+    <div class="level">
+      <div class="level-title" onclick="toggleLevel(this)">
+        <span>技能节项目</span>
+        <span class="arrow">▶</span>
+    </div>
+        <div class="links">
+        <a href="#" target="_blank">22级技能节_胡鹏_一等奖</a>
+        <a href="#" target="_blank">22级技能节_张进_二等奖</a>
+        </div>
+    </div>
+
+    
+
+    <div class="level">
+      <div class="level-title" onclick="toggleLevel(this)">
+        <span>22级_毕业设计项目</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="links">
+        <a href="#" target="_blank">22级学长，张进_《基于android设备控制51单片机》</a>
+        <a href="#" target="_blank">22级学长，胡鹏</a>
+        <a href="#" target="_blank">22级学长，邱传雄</a>
+      </div>
+    </div>
+
+    <div class="level">
+      <div class="level-title" onclick="toggleLevel(this)">
+        <span>23级_毕业设计项目</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="links">
+        <a href="#" target="_blank">23级学姐，胡懿冉</a>
+      </div>
+    </div>
+
+    
+
+  </div>
+
+  <script>
+    function toggleLevel(el) {
+      const level = el.parentElement;
+      level.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

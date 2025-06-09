@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <style>
+    body {
+      background: #f4f4f4;
+      font-family: monospace;
+      padding: 20px;
+    }
+    pre {
+      background: #939393;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 20px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align: center;">试题T-2-06 51单片机控制 LED 灯从右至左流水灯闪烁</h2>
+  <pre>
+#include &lt;regx51.h&gt;
+#include &lt;intrins.h&gt;
+
+void delay(unsigned int xms)
+{
+	int i,j;
+	for(i=xms;i>0;i--)
+		for(j=110;j>0;j--);
+}
+
+int main()
+{
+	int i;
+	int a[5]={0xfe,0xfd,0xfb,0xf7,0xef};
+	for(i=4;i>=0;i--)
+	{
+		P2=a[i];
+		delay(500);
+	}
+	return 0;
+}
+  </pre>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <style>
+    body {
+      background: #f4f4f4;
+      font-family: monospace;
+      padding: 20px;
+    }
+    pre {
+      background: #939393;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 20px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align: center;">试题T-2-25 51单片机实现两个按键同时按下控制LED灯亮灭</h2>
+  <pre>
+#include &lt;regx51.h&gt;
+sbit k1=P1^0;
+sbit k2=P1^1;
+sbit LED=P2^0;
+
+int main()
+{
+	while(1)
+	{
+		if(k1==0&&k2==0)
+		{
+			LED=0;
+		}
+		else LED=1;
+	}
+}
+
+
+  </pre>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>代码分享平台</title>
+  <style>
+    :root {
+      --main-color: #00bcd4;
+      --text-color: #333;
+      --bg-color: #f0f8ff;
+      --hover-bg: #e0f7fa;
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg-color);
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      color: var(--text-color);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--main-color);
+      margin-bottom: 40px;
+    }
+
+    .category {
+      margin: 20px auto;
+      width: 90%;
+      max-width: 600px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .category:hover {
+      transform: translateY(-2px);
+    }
+
+    .category-header {
+      padding: 16px 20px;
+      background: var(--main-color);
+      color: white;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s;
+    }
+
+    .category-header:hover {
+      background: #00acc1;
+    }
+
+    .category-header::after {
+      content: "▼";
+      font-size: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .category-header.active::after {
+      transform: rotate(-180deg);
+    }
+
+    .category-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: #fafafa;
+      padding: 0 20px;
+      max-height: 0px; /* 可以根据需要设置合适的高度 */
+      overflow: auto; /* 允许滚动 */
+    }
+
+    .category-content.show {
+      max-height: 300px; /* enough for most links */
+      padding: 10px 20px 20px;
+    }
+
+    .category-content a {
+      display: block;
+      margin: 10px 0;
+      text-decoration: none;
+      color: #00796b;
+      font-size: 16px;
+      transition: padding-left 0.3s, color 0.3s;
+    }
+
+    .category-content a:hover {
+      padding-left: 10px;
+      color: #004d40;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 22px;
+      }
+
+      .category {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💻 源码共享</h1>
+  <p style="text-align: center;">(技能抽查源码及仿真图可在"项目分享"网页下下载！此网页方便各位同学复制代码调试设备)</p>
+
+    <div class="category">
+    <div class="category-header" onclick="toggleCategory(this)">技能抽查_感知模块</div>
+    <div class="category-content">
+      <a href="code/cc2530/01.html" target="_blank">试题T-1-01 CC2530程序控制LED1灯闪烁</a>
+      <a href="code/cc2530/02.html" target="_blank">试题T-1-02 CC2530程序控制LED2灯闪烁</a>
+      <a href="code/cc2530/03.html" target="_blank">试题T-1-03 CC2530程序控制2个LED灯同时闪烁</a>
+      <a href="code/cc2530/04.html" target="_blank">试题T-1-04 CC2530程序控制2个LED灯交替闪烁</a>
+      <a href="code/cc2530/05.html" target="_blank">试题T-1-05 CC2530程序控制LED灯从左至右流水灯闪烁</a>
+      <a href="code/cc2530/06.html" target="_blank">试题T-1-06 CC2530程序控制LED灯从右至左流水灯闪烁</a>
+      <a href="code/cc2530/07.html" target="_blank">试题T-1-07 CC2530程序控制LED灯从中间至两头闪烁</a>
+      <a href="code/cc2530/08.html" target="_blank">试题T-1-08 CC2530程序控制LED灯从两头至中间闪烁</a>
+      <a href="code/cc2530/09.html" target="_blank">试题T-1-09 CC2530程序控制所有LED灯同时闪烁</a>
+      <a href="code/cc2530/10.html" target="_blank">试题T-1-10 CC2530程序控制所有LED灯交替闪烁</a>
+      <a href="code/cc2530/12.html" target="_blank">试题T-1-12 按键开关控制LED1灯闪烁</a>
+      <a href="code/cc2530/13.html" target="_blank">试题T-1-13 按键开关控制2个LED灯逐次开关</a>
+      <a href="code/cc2530/14.html" target="_blank">试题T-1-14 按键开关控制2个LED灯同时开关</a>
+      <a href="code/cc2530/15.html" target="_blank">试题T-1-15 按键开关控制LED灯从左至右闪烁</a>
+      <a href="code/cc2530/16.html" target="_blank">试题T-1-16 按键开关控制LED灯从右至左闪烁</a>
+      <a href="code/cc2530/17.html" target="_blank">试题T-1-17 按键开关控制LED灯从中间至两头闪烁</a>
+      <a href="code/cc2530/18.html" target="_blank">试题T-1-18 按键开关控制LED灯从两头至中间闪烁</a>
+      <a href="code/cc2530/19.html" target="_blank">试题T-1-19 按键按下时LED1亮，松开时LED1灯灭</a>
+      <a href="code/cc2530/20.html" target="_blank">试题T-1-20 按键按下时LED1灯闪烁，松开时LED1灯灭</a>
+      <a href="code/cc2530/21.html" target="_blank">试题T-1-21 按键按下时2个LED灯逐次闪烁，松开时暂停</a>
+      <a href="code/cc2530/22.html" target="_blank">试题T-1-22 按键按下时2个LED灯同时闪烁，松开时暂停</a>
+      <a href="code/cc2530/23.html" target="_blank">试题T-1-23 按键按下时控制LED灯从左至右闪烁，松开时停止</a>
+      <a href="code/cc2530/24.html" target="_blank">试题T-1-24 按键按下时控制LED灯从右至左闪烁，松开时停止</a>
+      <a href="code/cc2530/25.html" target="_blank">试题T-1-25 按键按下时控制LED灯从中间至两头闪烁，松开时暂停</a>
+      <a href="code/cc2530/26.html" target="_blank">试题T-1-26 按键按下时控制LED灯从两头至中间闪烁，松开时暂停</a>
+      <a href="code/cc2530/27.html" target="_blank">试题T-1-27 按键开关控制LED灯实现跑马灯启停功能</a>
+      <a href="code/cc2530/28.html" target="_blank">试题T-1-28 按键按下时控制LED灯实现跑马灯功能，松开时暂停</a>
+      <a href="code/cc2530/30.html" target="_blank">试题T-1-30 按键开关控制LED灯跑马灯模拟八进制数据表示</a>
+      <a href="code/cc2530/31.html" target="_blank">试题T-1-31 按键开关控制LED灯跑马灯模拟十进制数据表示</a>
+      <a href="code/cc2530/32.html" target="_blank">试题T-1-32 按键开关控制LED灯跑马灯模拟十六进制数据表示</a>
+      <a href="code/cc2530/33.html" target="_blank">试题T-1-33 利用定时器实现1个LED灯闪烁，周期1秒</a>
+      <a href="code/cc2530/34.html" target="_blank">试题T-1-34 利用定时器实现1个LED灯闪烁，周期２秒</a>
+      <a href="code/cc2530/35.html" target="_blank">试题T-1-35 利用定时器实现1个LED灯闪烁，周期4秒</a>
+      <a href="code/cc2530/36.html" target="_blank">试题T-1-36 利用定时器实现2个LED灯同时闪烁，周期１秒</a>
+      <a href="code/cc2530/37.html" target="_blank">试题T-1-37 利用定时器实现2个LED灯同时闪烁，周期2秒</a>
+      <a href="code/cc2530/38.html" target="_blank">试题T-1-38 利用定时器实现2个LED灯同时闪烁，周期4秒</a>
+      <a href="code/cc2530/39.html" target="_blank">试题T-1-39 利用按键触发定时器实现1个LED灯闪烁，周期1秒</a>
+      <a href="code/cc2530/40.html" target="_blank">试题T-1-40 利用按键触发定时器实现1个LED灯闪烁，周期2秒</a>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header" onclick="toggleCategory(this)">技能抽查_单片机模块</div>
+    <div class="category-content">
+      <a href="code/51/01.html" target="_blank">试题T-2-01 51单片机点亮一个LED灯</a>
+      <a href="code/51/02.html" target="_blank">试题T-2-02 51单片机控制一个LED 灯闪烁</a>
+      <a href="code/51/03.html" target="_blank">试题T-2-03 51 单片机控制两个 LED 灯同时闪烁</a>
+      <a href="code/51/04.html" target="_blank">试题T-2-04 51 单片机控制两个 LED 灯交替闪烁</a>
+      <a href="code/51/05.html" target="_blank">试题T-2-05 51单片机控制 LED 灯从左至右流水灯闪烁</a>
+      <a href="code/51/06.html" target="_blank">试题T-2-06 51单片机控制 LED 灯从右至左流水灯闪烁</a>
+      <a href="code/51/07.html" target="_blank">试题T-2-07 51单片机控制 LED 灯从中间至两头闪烁</a>
+      <a href="code/51/08.html" target="_blank">试题T-2-08 51单片机控制LED 灯从两头至中间闪烁</a>
+      <a href="code/51/09.html" target="_blank">试题T-2-09 51单片机点亮一个LED灯同时闪烁</a>
+      <a href="code/51/10.html" target="_blank">试题T-2-10 51单片机控制多个LED 灯交替闪烁</a>
+      <a href="code/51/11.html" target="_blank">试题T-2-11 51单片机控制两个LED灯轮流闪3次</a>
+      <a href="code/51/12.html" target="_blank">试题T-2-12 51单片机控制LED灯轮流闪3次</a>
+      <a href="code/51/13.html" target="_blank">试题T-2-13 51单片机控制一个LED灯的开关</a>
+      <a href="code/51/14.html" target="_blank">试题T-2-14 51单片机控制LED灯闪烁</a>
+      <a href="code/51/15.html" target="_blank">试题T-2-15 51单片机控制两个LED灯同时开关</a>
+      <a href="code/51/16.html" target="_blank">试题T-2-16 51单片机控制LED灯逐次开关</a>
+      <a href="code/51/17.html" target="_blank">试题T-2-17 51单片机控制流水灯</a>
+      <a href="code/51/18.html" target="_blank">试题T-2-18 51单片机按键开关控制LED灯从右至左闪烁</a>
+      <a href="code/51/19.html" target="_blank">试题T-2-19 51单片机按键开关控制LED灯从中间至两头闪烁</a>
+      <a href="code/51/20.html" target="_blank">试题T-2-20 51单片机按键开关控制LED灯两侧向中间闪烁</a>
+      <a href="code/51/21.html" target="_blank">试题T-2-21 51单片机按键控制LED灯亮与灭</a>
+      <a href="code/51/22.html" target="_blank">试题T-2-22 51单片机按键控制LED灯的闪烁与熄灭</a>
+      <a href="code/51/23.html" target="_blank">试题T-2-23 51单片机按键控制两个LED灯交替闪烁与熄灭</a>
+      <a href="code/51/24.html" target="_blank">试题T-2-24 51单片机按键控制两个LED灯同时闪烁与熄灭</a>
+      <a href="code/51/25.html" target="_blank">试题T-2-25 51单片机实现两个按键同时按下控制LED灯亮灭</a>
+      <a href="code/51/26.html" target="_blank">试题T-2-26 51单片机实现按键按下次数控制LED灯状态</a>
+      <a href="code/51/27.html" target="_blank">试题T-2-27 51单片机实现不同按键按下控制点亮不同LED</a>
+      <a href="code/51/28.html" target="_blank">试题T-2-28 51单片机实现不同按键控制一个LED状态</a>
+      <a href="code/51/29.html" target="_blank">试题T-2-29 51单片机实现不同按键控制不同花样流水灯</a>
+      <a href="code/51/30.html" target="_blank">试题T-2-30 51单片机实现心型流水灯</a>
+      <a href="code/51/31.html" target="_blank">试题T-2-31 51单片机实现花样心型流水灯</a>
+      <a href="code/51/32.html" target="_blank">试题T-2-32 51单片机实现按键控制LED灯显示二进制</a>
+      <a href="code/51/33.html" target="_blank">试题T-2-33 51单片机实现按键控制LED灯左移</a>
+      <a href="code/51/34.html" target="_blank">试题T-2-34 51单片机实现按键控制LED灯右移</a>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header" onclick="toggleCategory(this)">技能抽查_嵌入式模块</div>
+    <div class="category-content">
+      <a href="code/stm32/01.html" target="_blank">嵌入式模块</a>
+    </div>
+  </div>
+
+
+  <script>
+    function toggleCategory(header) {
+      const content = header.nextElementSibling;
+      const isOpen = content.classList.contains('show');
+
+      // 折叠全部
+      document.querySelectorAll('.category-content').forEach(c => c.classList.remove('show'));
+      document.querySelectorAll('.category-header').forEach(h => h.classList.remove('active'));
+
+      // 展开当前（如果原本没打开）
+      if (!isOpen) {
+        content.classList.add('show');
+        header.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
